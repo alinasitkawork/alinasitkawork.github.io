@@ -289,7 +289,9 @@
       const only = r.items.length === 1 ? r.items[0] : null;
       if (only && only.classList.contains("work--h")) only.classList.add("is-center");
     });
-    rows.sort((a, b) => (a.full === b.full ? a.first - b.first : a.full ? -1 : 1));
+    /* повні ряди — першими; самотня горизонтальна по центру — завжди останньою */
+    const rank = (r) => (r.full ? 0 : r.items.length === 1 && r.items[0].classList.contains("is-center") ? 2 : 1);
+    rows.sort((a, b) => rank(a) - rank(b) || a.first - b.first);
     const order = [];
     rows.forEach((row) => row.items.forEach((el, k) => {
       el.classList.toggle("is-row-start", k === 0);
