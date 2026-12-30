@@ -70,6 +70,18 @@ ul, ol { padding: 0; list-style: none; }
   background: none; border: 0; border-radius: 999px; padding: 7px 11px; cursor: pointer;
 }
 .lang button[aria-pressed="true"] { background: var(--text); color: var(--ink); }
+.lang--top { padding: 4px; gap: 2px; border-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .05); }
+.lang--top button {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; color: #e6e7e9; padding: 7px 12px 7px 9px;
+  transition: background .2s, color .2s;
+}
+.lang--top button:not([aria-pressed="true"]):hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.lang--top .flag {
+  width: 21px; height: 14px; flex: none; border-radius: 3px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .35);
+}
+.lang--top button[aria-pressed="true"] .flag { box-shadow: 0 0 0 1px rgba(0, 0, 0, .18); }
 
 /* ---------- шапка ---------- */
 .hero {
