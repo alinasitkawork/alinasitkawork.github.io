@@ -24,6 +24,21 @@
     return { ...w, type, nInCat: perCat[w.cat] };
   });
   const bothTypes = new Set(works.map((w) => w.type)).size > 1;
+
+  /* у розділі «усі» роботи йдуть упереміш: по одній з кожного жанру по колу,
+     тож поруч не стоять чотири відео одного жанру. mixRank — місце роботи в цьому порядку */
+  const mixRank = [];
+  {
+    const queues = Object.keys(SITE.cats).map((k) => works.map((w, i) => (w.cat === k ? i : -1)).filter((i) => i >= 0));
+    works.forEach((w, i) => { if (!(w.cat in SITE.cats)) queues.push([i]); });
+    let rank = 0;
+    while (queues.some((q) => q.length)) queues.forEach((q) => { if (q.length) mixRank[q.shift()] = rank++; });
+  }
+  /* скільки робіт видно одразу: 6 на телефоні, 8 на комп'ютері; решта — за кнопкою */
+  const phoneMQ = matchMedia("(max-width: 620px)");
+  let worksOpen = false;
+  const worksLimit = () => (phoneMQ.matches ? 6 : 8);
+  const ordOf = (el) => (state.cat === "all" ? mixRank[el.dataset.i] : Number(el.dataset.i));
   const meta = [];   // що відомо про відео: undefined — ще чекаємо, null — відео недоступне
 
   function titleOf(w) {
@@ -186,6 +201,37 @@
     return requests.get(src);
   }
 
+  /* ---------- тека розгортається на весь екран і відкриває свій розділ ---------- */
+  let folderBusy = false;
+  function openFolder(link, e, target, apply) {
+    const ico = $(".folder__ico", link);
+    if (reduce || !ico || !ico.animate) return apply();   // без анімації: звичайний перехід за посиланням
+    e.preventDefault();
+    if (folderBusy) return;
+    folderBusy = true;
+    const r = ico.getBoundingClientRect();
+    const fx = document.createElement("div");
+    fx.className = "fx " + link.className.replace("folder", "").trim();
+    fx.innerHTML = `<span>${esc(link.textContent.trim())}</span>`;
+    document.body.appendChild(fx);
+    const from = { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: "14px" };
+    const to = { left: "0px", top: "0px", width: "100vw", height: "100vh", borderRadius: "0px" };
+    const grow = fx.animate([from, to], { duration: 520, easing: "cubic-bezier(.7, 0, .2, 1)", fill: "forwards" });
+    $("span", fx).animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }],
+      { duration: 380, delay: 180, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "both" });
+    grow.onfinish = () => {
+      apply();
+      const sec = $(target);
+      const root = document.documentElement;
+      const prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, sec.getBoundingClientRect().top + window.scrollY - $(".top").offsetHeight);
+      root.style.scrollBehavior = prev;
+      const out = fx.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 260, easing: "ease", fill: "forwards" });
+      out.onfinish = () => { fx.remove(); folderBusy = false; };
+    };
+  }
+
   /* ---------- сітка робіт ---------- */
   function renderFilters() {
     const cats = [["all", ui("all")], ...Object.entries(SITE.cats).map(([k, v]) => [k, pick(v)])];
@@ -255,13 +301,19 @@
   }
 
   function applyFilter() {
-    let shown = 0;
+    let shown = 0, extra = 0;
+    const cut = state.cat === "all" && state.type === "all" && !worksOpen ? worksLimit() : Infinity;
     $$(".work", $("#grid")).forEach((el) => {
       const ok = (state.cat === "all" || el.dataset.cat === state.cat) && (state.type === "all" || el.dataset.type === state.type);
-      el.hidden = !ok;
+      const over = ok && mixRank[el.dataset.i] >= cut;
+      el.hidden = !ok || over;
       if (ok) shown++;
+      if (over) extra++;
     });
     $("#count").textContent = pad(shown);
+    const more = $("#worksMore");
+    more.hidden = !extra;
+    more.textContent = `${ui("photoMore")} · ${extra}`;
     layoutRows();
     $$("#catChips .chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
     $$("#typeChips .chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === state.type)));
@@ -271,14 +323,14 @@
      неповні ряди йдуть у кінець, щоб у сітці не було дірок посередині */
   function layoutRows() {
     const grid = $("#grid");
-    const visible = $$(".work:not([hidden])", grid).sort((a, b) => a.dataset.i - b.dataset.i);
+    const visible = $$(".work:not([hidden])", grid).sort((a, b) => ordOf(a) - ordOf(b));
     const tall = visible.filter((el) => !el.classList.contains("work--h"));
     const wide = visible.filter((el) => el.classList.contains("work--h"));
     const rows = [];
     const chunk = (list, size) => {
       for (let k = 0; k < list.length; k += size) {
         const items = list.slice(k, k + size);
-        rows.push({ items, full: items.length === size, first: Number(items[0].dataset.i) });
+        rows.push({ items, full: items.length === size, first: ordOf(items[0]) });
       }
     };
     chunk(tall, 4);
@@ -290,8 +342,8 @@
     const loneWide = rows.find((r) => !r.full && r.items.length === 1 && r.items[0].classList.contains("work--h"));
     if (loneTall && loneWide) {
       loneWide.items[0].classList.add("is-wide9");
-      loneTall.items = [...loneTall.items, ...loneWide.items].sort((a, b) => a.dataset.i - b.dataset.i);
-      loneTall.first = Number(loneTall.items[0].dataset.i);
+      loneTall.items = [...loneTall.items, ...loneWide.items].sort((a, b) => ordOf(a) - ordOf(b));
+      loneTall.first = ordOf(loneTall.items[0]);
       rows.splice(rows.indexOf(loneWide), 1);
     }
     rows.forEach((r) => {
@@ -600,11 +652,19 @@
     const modeBtn = e.target.closest("[data-fmode]");
     if (modeBtn) { folderMode = modeBtn.dataset.fmode; return renderFolders(); }
 
+    if (e.target.closest("#worksMore")) { worksOpen = true; return applyFilter(); }
+
     const pFolder = e.target.closest("[data-pfilter]");
-    if (pFolder) { photoGroup = pFolder.dataset.pfilter; pickPhotos(); return renderPhotos(true); }
+    if (pFolder) {
+      const go = () => { photoGroup = pFolder.dataset.pfilter; pickPhotos(); renderPhotos(true); };
+      return openFolder(pFolder, e, "#photos", go);
+    }
 
     const folder = e.target.closest("[data-filter]");
-    if (folder) { stopPlaying(); state.cat = folder.dataset.filter; state.type = "all"; return applyFilter(); }
+    if (folder) {
+      const go = () => { stopPlaying(); state.cat = folder.dataset.filter; state.type = "all"; applyFilter(); };
+      return openFolder(folder, e, "#works", go);
+    }
 
     if (e.target.closest("#lbPrev")) return openPhoto(photoAt - 1);
     if (e.target.closest("#lbNext")) return openPhoto(photoAt + 1);
@@ -808,6 +868,7 @@
     let saved = null;
     try { saved = localStorage.getItem(LS_KEY); } catch (e) { /* приватний режим */ }
     applyLang(saved || "en");
+    phoneMQ.addEventListener("change", applyFilter);
 
     drawWave();
     tearPaper();
