@@ -64,6 +64,13 @@
     document.title = /ваше|your|^tu /i.test(name) ? ui("title") : `${name} · ${ui("title")}`;
 
     const c = SITE.contacts || {};
+    /* whatsapp: є номер — кнопка стає головною, немає — кнопки не видно */
+    const waRaw = (c.whatsapp || "").trim(), waNum = waRaw.replace(/\D/g, "");
+    $("#lWhatsapp").hidden = !waNum;
+    $("#lWhatsapp").parentNode.classList.toggle("links--4", !!waNum);
+    $("#lWhatsapp").classList.toggle("link--main", !!waNum);
+    $("#lTelegram").classList.toggle("link--main", !waNum);
+    if (waNum) setLink("#lWhatsapp", { url: `https://wa.me/${waNum}`, label: waRaw }, "");
     setLink("#lTelegram", social(c.telegram, "t.me"), ui("handle"));
     setLink("#lInstagram", social(c.instagram, "instagram.com"), ui("handle"));
     const mail = (c.email || "").trim();

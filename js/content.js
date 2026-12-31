@@ -7,11 +7,12 @@
 const SITE = {
 
   /* --- хто ви --- */
-  name: { uk: "Аліна", en: "Alina", es: "Alina" },
+  name: { uk: "Аліна Сітка", en: "Alina Sitka", es: "Alina Sitka" },
   city: { uk: "Аліканте · Коста-Бланка", en: "Alicante · Costa Blanca", es: "Alicante · Costa Blanca" },
 
   /* --- контакти: нік або повне посилання --- */
   contacts: {
+    whatsapp: "+34 665 69 49 59",   // номер у міжнародному форматі, напр. "+34 600 000 000"; порожньо = кнопки немає
     telegram: "@alinasitka",
     instagram: "https://www.instagram.com/alina.sitka/",
     email: "alina.sitka.work@gmail.com"
@@ -67,10 +68,10 @@ const SITE = {
   /* --- жанри: це фільтри над роботами й теки в шапці ---
      uk / en — назва на кнопці, one — як підписати одну роботу цього жанру */
   cats: {
-    expert:     { uk: "експертні",   en: "expert", es: "expertos", one: { uk: "експертне відео", en: "expert video", es: "vídeo de experto" } },
     commercial: { uk: "комерція",    en: "commercial", es: "comercial", one: { uk: "комерційне відео", en: "commercial", es: "vídeo comercial" } },
-    dance:      { uk: "танцювальні", en: "dance", es: "baile", one: { uk: "танцювальне відео", en: "dance video", es: "vídeo de baile" } },
     product:    { uk: "предметка",   en: "product", es: "producto", one: { uk: "предметна зйомка", en: "product video", es: "vídeo de producto" } },
+    expert:     { uk: "експертні",   en: "expert", es: "expertos", one: { uk: "експертне відео", en: "expert video", es: "vídeo para expertos" } },
+    dance:      { uk: "танцювальні", en: "dance", es: "baile", one: { uk: "танцювальне відео", en: "dance video", es: "vídeo de baile" } },
     event:      { uk: "івенти",      en: "events", es: "eventos", one: { uk: "зйомка івенту", en: "event video", es: "vídeo de evento" } },
     personal:   { uk: "індивідуальні", en: "personal", es: "personales", one: { uk: "індивідуальне відео", en: "personal video", es: "vídeo personal" } }
   },
@@ -90,6 +91,18 @@ const SITE = {
      Порядок у списку = порядок на сайті.
      ------------------------------------------------------------------ */
   works: [
+    /* комерція */
+    { cat: "commercial", file: "video/pepita.mp4", poster: "video/pepita.jpg",
+      title: { uk: "тортики для домашніх улюбленців", en: "cakes for pets", es: "tartas para mascotas" } },
+    { cat: "commercial", file: "video/amazon.mp4", poster: "video/amazon.jpg",
+      title: { uk: "відео для амазону", en: "video for amazon", es: "vídeo para amazon" } },
+    { cat: "commercial", file: "video/eltres.mp4", poster: "video/eltres.jpg",
+      title: { uk: "відео для кондитерської", en: "video for a pastry shop", es: "vídeo para una pastelería" } },
+
+    /* предметка */
+    { cat: "product", file: "video/predmetka.mp4", poster: "video/predmetka.jpg",
+      title: { uk: "предметна зйомка олійок", en: "product shoot: oils", es: "producto: aceites" } },
+
     /* експертні */
     { cat: "expert", file: "video/top-20-vuhlevodiv.mp4", poster: "video/top-20-vuhlevodiv.jpg",
       title: { uk: "експерт обирає", en: "expert's pick", es: "el experto elige" } },
@@ -102,14 +115,6 @@ const SITE = {
     { cat: "expert", file: "video/vita-ispanskoiu.mp4", poster: "video/vita-ispanskoiu.jpg",
       title: { uk: "розіграш", en: "giveaway", es: "sorteo" } },
 
-    /* комерція */
-    { cat: "commercial", file: "video/pepita.mp4", poster: "video/pepita.jpg",
-      title: { uk: "тортики для домашніх улюбленців", en: "cakes for pets", es: "tartas para mascotas" } },
-    { cat: "commercial", file: "video/amazon.mp4", poster: "video/amazon.jpg",
-      title: { uk: "відео для амазону", en: "video for amazon", es: "vídeo para amazon" } },
-    { cat: "commercial", file: "video/eltres.mp4", poster: "video/eltres.jpg",
-      title: { uk: "відео для кондитерської", en: "video for a pastry shop", es: "vídeo para una pastelería" } },
-
     /* танцювальні */
     { cat: "dance", file: "video/vita-1.mp4", poster: "video/vita-1.jpg",
       title: { uk: "танцювальне відео", en: "dance video", es: "vídeo de baile" } },
@@ -117,10 +122,6 @@ const SITE = {
       title: { uk: "танці на заході сонця", en: "dancing at sunset", es: "baile al atardecer" } },
     { cat: "dance", file: "video/vita.mp4", poster: "video/vita.jpg",
       title: { uk: "тренд", en: "trend", es: "tendencia" } },
-
-    /* предметка */
-    { cat: "product", file: "video/predmetka.mp4", poster: "video/predmetka.jpg",
-      title: { uk: "предметна зйомка олійок", en: "product shoot: oils", es: "producto: aceites" } },
 
     /* зйомка івентів */
     { cat: "event", file: "video/1337.mp4", poster: "video/1337.jpg",
@@ -130,7 +131,7 @@ const SITE = {
 
     /* індивідуальні */
     { cat: "personal", file: "video/ira.mp4", poster: "video/ira.jpg",
-      title: { uk: "іра", en: "ira", es: "ira" } },
+      title: { uk: "ірина", en: "iryna", es: "iryna" } },
     { cat: "personal", file: "video/timeline-1.mp4", poster: "video/timeline-1.jpg",
       title: { uk: "анічка", en: "anichka", es: "anichka" } }
   ]
@@ -150,14 +151,14 @@ const I18N_EN = {
   "nav.contact": "contact",
 
   "hero.role": "videographer / photographer",
-  "hero.lead": "i shoot video and photo for experts and brands in alicante and all along the costa blanca.",
+  "hero.lead": "i shoot video and photo for brands and experts in alicante and all along the costa blanca.",
   "hero.f1k": "format",
   "hero.f1v": "video + photo",
   "hero.f2k": "location",
   "hero.cta": "book a shoot",
   "ph.hero": "your photo or a video still",
   "ph.portrait": "your portrait",
-  "tape": "expert videos ✦ commercials ✦ dance ✦ product ✦ events ✦ personal ✦",
+  "tape": "commercials ✦ product ✦ expert videos ✦ dance ✦ events ✦ personal ✦",
 
   "works.title": "video",
   "photos.title": "photo",
@@ -165,8 +166,8 @@ const I18N_EN = {
   "reviews.note": "client messages after shoots — original screenshots with a translation below",
 
   "about.hello": "hello",
-  "about.p1": "my name is <b data-site=\"name\">Alina</b>. i'm a videographer and photographer.",
-  "about.p2": "i shoot in alicante and all along the costa blanca: expert videos, commercials for brands, dance videos, product shoots and events. i take a project from the idea to the finished piece: shooting, editing, color.",
+  "about.p1": "my name is <b data-site=\"name\">Alina Sitka</b>. i'm a videographer and photographer.",
+  "about.p2": "i shoot in alicante and all along the costa blanca: commercials for brands, product shoots, expert videos, dance videos and events. i take a project from the idea to the finished piece: shooting, editing, color.",
   "about.note": "usually i'm behind the camera",
   "about.do": "what i do",
   "about.do1": "video shooting",
@@ -266,21 +267,21 @@ const I18N_ES = {
   "nav.about": "sobre mí",
   "nav.contact": "contacto",
   "hero.role": "videógrafa / fotógrafa",
-  "hero.lead": "grabo vídeo y hago fotos para expertos y marcas en alicante y en toda la costa blanca.",
+  "hero.lead": "grabo vídeo y hago fotos para marcas y expertos en alicante y en toda la costa blanca.",
   "hero.f1k": "formato",
   "hero.f1v": "vídeo + foto",
   "hero.f2k": "ubicación",
   "hero.cta": "reservar sesión",
   "ph.hero": "tu foto o un fotograma del vídeo",
   "ph.portrait": "tu retrato",
-  "tape": "vídeos de expertos ✦ comerciales ✦ baile ✦ producto ✦ eventos ✦ personales ✦",
+  "tape": "comerciales ✦ producto ✦ vídeos para expertos ✦ baile ✦ eventos ✦ personales ✦",
   "works.title": "vídeo",
   "photos.title": "foto",
   "reviews.title": "reseñas",
   "reviews.note": "mensajes de clientes después de las sesiones — capturas originales con la traducción debajo",
   "about.hello": "hola",
-  "about.p1": "me llamo <b data-site=\"name\">Alina</b>. soy videógrafa y fotógrafa.",
-  "about.p2": "trabajo en alicante y en toda la costa blanca: vídeos de expertos, publicidad para marcas, vídeos de baile, fotografía de producto y eventos. llevo el proyecto desde la idea hasta el resultado final: grabación, edición y color.",
+  "about.p1": "me llamo <b data-site=\"name\">Alina Sitka</b>. soy videógrafa y fotógrafa.",
+  "about.p2": "trabajo en alicante y en toda la costa blanca: publicidad para marcas, vídeo y foto de producto, vídeos para expertos, vídeos de baile y eventos. llevo el proyecto desde la idea hasta el resultado final: grabación, edición y color.",
   "about.note": "normalmente estoy detrás de la cámara",
   "about.do": "qué hago",
   "about.do1": "grabación de vídeo",
@@ -292,10 +293,10 @@ const I18N_ES = {
   "tag.video": "vídeo",
   "tag.photo": "foto",
   "tag.both": "vídeo + foto",
-  "svc.1t": "vídeos de expertos",
+  "svc.1t": "vídeos para expertos",
   "svc.2t": "comerciales y publicidad",
   "svc.3t": "vídeos de baile",
-  "svc.4t": "fotografía de producto",
+  "svc.4t": "vídeo y foto de producto",
   "svc.5t": "cobertura de eventos",
   "svc.6t": "creatividades publicitarias",
   "svc.7t": "fotografía",

@@ -579,3 +579,8 @@ ul, ol { padding: 0; list-style: none; }
   .lang--top button { gap: 5px; font-size: 12px; padding: 6px 9px 6px 7px; }
   .lang--top .flag { width: 18px; height: 12px; }
 }
+
+/* чотири контакти (з whatsapp): чотири в ряд, на планшеті 2 × 2 */
+.links--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 960px) { .links--4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .links--4 { grid-template-columns: 1fr; } }
