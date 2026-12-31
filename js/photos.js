@@ -7,9 +7,9 @@
 
 /* Групи фото: ключ — те саме слово, що в кінці рядка фото */
 const PHOTO_GROUPS = {
-  solo:  { uk: "індивідуальні", en: "individual" },
-  love:  { uk: "love story",    en: "love story" },
-  brand: { uk: "комерційні",    en: "commercial" }
+  solo:  { uk: "індивідуальні", en: "individual", es: "individuales" },
+  love:  { uk: "love story",    en: "love story", es: "love story" },
+  brand: { uk: "комерційні",    en: "commercial", es: "comerciales" }
 };
 
 /* Ці фото показуються першими у вкладці «усі», щоб на першому екрані були різні зйомки.

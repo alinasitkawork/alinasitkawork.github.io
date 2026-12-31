@@ -1,14 +1,14 @@
 /* =====================================================================
    ВМІСТ САЙТУ
    Усе, що ви міняєте, лежить у цьому файлі. Код сайту чіпати не треба.
-   Кожен текст має два варіанти: uk (українська) та en (англійська).
+   Кожен текст має три варіанти: uk (українська), en (англійська) та es (іспанська).
    ===================================================================== */
 
 const SITE = {
 
   /* --- хто ви --- */
-  name: { uk: "Аліна", en: "Alina" },
-  city: { uk: "Аліканте · Коста-Бланка", en: "Alicante · Costa Blanca" },
+  name: { uk: "Аліна", en: "Alina", es: "Alina" },
+  city: { uk: "Аліканте · Коста-Бланка", en: "Alicante · Costa Blanca", es: "Alicante · Costa Blanca" },
 
   /* --- контакти: нік або повне посилання --- */
   contacts: {
@@ -37,9 +37,9 @@ const SITE = {
 
   /* Три показники на першому екрані: число і підпис двома мовами */
   stats: [
-    { n: "3",   uk: "роки досвіду",         en: "years of experience" },
-    { n: "50+", uk: "задоволених клієнтів", en: "happy clients" },
-    { n: "120+", uk: "знятих проєктів",     en: "projects shot" }
+    { n: "3",   uk: "роки досвіду",         en: "years of experience", es: "años de experiencia" },
+    { n: "50+", uk: "задоволених клієнтів", en: "happy clients", es: "clientes satisfechos" },
+    { n: "120+", uk: "знятих проєктів",     en: "projects shot", es: "proyectos grabados" }
   ],
 
   /* Відгуки: вирізані скріншоти повідомлень із теки reviews.
@@ -48,26 +48,31 @@ const SITE = {
      Щоб додати відгук, покладіть картинку в теку reviews і додайте рядок. */
   reviews: [
     { img: "reviews/03.jpg", w: 1070, h: 757, text: "Привіт)) Відео просто нереальне. Зараз викладу. Мільйон разів дякую. Я навіть не уявляла що настільки круте відео буде",
-      en: "Hi)) The video is just unreal 😍😍 Posting it right now. A million thanks. I couldn't even imagine the video would turn out this cool 🥹" },
+      en: "Hi)) The video is just unreal 😍😍 Posting it right now. A million thanks. I couldn't even imagine the video would turn out this cool 🥹",
+      es: "Hola)) El vídeo es simplemente irreal 😍😍 Ahora mismo lo publico. Un millón de gracias. Ni me imaginaba que el vídeo quedaría tan genial 🥹" },
     { img: "reviews/01.jpg", w: 700,  h: 519, text: "Вауууууу. Всі дуууже",
-      en: "Wowwwww 😍😍😍😍 They're all sooo good" },
+      en: "Wowwwww 😍😍😍😍 They're all sooo good",
+      es: "Guauuuuu 😍😍😍😍 Todas quedaron geniaaales" },
     { img: "reviews/04.jpg", w: 778,  h: 152, text: "Дуже гарні фото і відео подивлюсь як буду вдома",
-      en: "Really beautiful photos, and I'll watch the video once I'm home ❤️" },
+      en: "Really beautiful photos, and I'll watch the video once I'm home ❤️",
+      es: "Fotos muy bonitas, y el vídeo lo veré cuando esté en casa ❤️" },
     { img: "reviews/05.jpg", w: 852,  h: 195, text: "Ну яка красааа, вау вау. Щиро дякууууую",
-      en: "What a beauty, wow wow. Thank you sooo much 🥹😍☺️" },
+      en: "What a beauty, wow wow. Thank you sooo much 🥹😍☺️",
+      es: "Qué bellezaaa, guau guau. Muchííísimas gracias 🥹😍☺️" },
     { img: "reviews/02.jpg", w: 700,  h: 120, text: "Привііт дякую, дуже гарні фото",
-      en: "Hiii, thank you, the photos are really beautiful 🥰" }
+      en: "Hiii, thank you, the photos are really beautiful 🥰",
+      es: "Holaaa, gracias, las fotos son muy bonitas 🥰" }
   ],
 
   /* --- жанри: це фільтри над роботами й теки в шапці ---
      uk / en — назва на кнопці, one — як підписати одну роботу цього жанру */
   cats: {
-    expert:     { uk: "експертні",   en: "expert",     one: { uk: "експертне відео",   en: "expert video" } },
-    commercial: { uk: "комерція",    en: "commercial", one: { uk: "комерційне відео",  en: "commercial" } },
-    dance:      { uk: "танцювальні", en: "dance",      one: { uk: "танцювальне відео", en: "dance video" } },
-    product:    { uk: "предметка",   en: "product",    one: { uk: "предметна зйомка",  en: "product video" } },
-    event:      { uk: "івенти",      en: "events",     one: { uk: "зйомка івенту",     en: "event video" } },
-    personal:   { uk: "індивідуальні", en: "personal", one: { uk: "індивідуальне відео", en: "personal video" } }
+    expert:     { uk: "експертні",   en: "expert", es: "expertos", one: { uk: "експертне відео", en: "expert video", es: "vídeo de experto" } },
+    commercial: { uk: "комерція",    en: "commercial", es: "comercial", one: { uk: "комерційне відео", en: "commercial", es: "vídeo comercial" } },
+    dance:      { uk: "танцювальні", en: "dance", es: "baile", one: { uk: "танцювальне відео", en: "dance video", es: "vídeo de baile" } },
+    product:    { uk: "предметка",   en: "product", es: "producto", one: { uk: "предметна зйомка", en: "product video", es: "vídeo de producto" } },
+    event:      { uk: "івенти",      en: "events", es: "eventos", one: { uk: "зйомка івенту", en: "event video", es: "vídeo de evento" } },
+    personal:   { uk: "індивідуальні", en: "personal", es: "personales", one: { uk: "індивідуальне відео", en: "personal video", es: "vídeo personal" } }
   },
 
   /* --- РОБОТИ ---------------------------------------------------------
@@ -80,54 +85,54 @@ const SITE = {
              «більше відео» в кінці. Обкладинка: poster: "video/назва.jpg",
              а без неї сайт покаже кадр із самого відео.
      Фото:   { cat: "жанр", src: "assets/назва.jpg" }
-     Своя назва роботи: додайте title: { uk: "назва", en: "title" }
+     Своя назва роботи: додайте title: { uk: "назва", en: "title", es: "título" }
      Своя обкладинка:   додайте cover: "assets/назва.jpg"
      Порядок у списку = порядок на сайті.
      ------------------------------------------------------------------ */
   works: [
     /* експертні */
     { cat: "expert", file: "video/top-20-vuhlevodiv.mp4", poster: "video/top-20-vuhlevodiv.jpg",
-      title: { uk: "експерт обирає", en: "expert's pick" } },
+      title: { uk: "експерт обирає", en: "expert's pick", es: "el experto elige" } },
     { cat: "expert", file: "video/target.mp4", poster: "video/target.jpg",
-      title: { uk: "відео для таргету", en: "video for targeted ads" } },
+      title: { uk: "відео для таргету", en: "video for targeted ads", es: "vídeo para anuncios" } },
     { cat: "expert", file: "video/ravlyky-feta.mp4", poster: "video/ravlyky-feta.jpg",
-      title: { uk: "рецепт", en: "recipe" } },
+      title: { uk: "рецепт", en: "recipe", es: "receta" } },
     { cat: "expert", file: "video/shcho-naihirshe.mp4", poster: "video/shcho-naihirshe.jpg",
-      title: { uk: "експерт обирає", en: "expert's pick" } },
+      title: { uk: "експерт обирає", en: "expert's pick", es: "el experto elige" } },
     { cat: "expert", file: "video/vita-ispanskoiu.mp4", poster: "video/vita-ispanskoiu.jpg",
-      title: { uk: "розіграш", en: "giveaway" } },
+      title: { uk: "розіграш", en: "giveaway", es: "sorteo" } },
 
     /* комерція */
     { cat: "commercial", file: "video/pepita.mp4", poster: "video/pepita.jpg",
-      title: { uk: "тортики для домашніх улюбленців", en: "cakes for pets" } },
+      title: { uk: "тортики для домашніх улюбленців", en: "cakes for pets", es: "tartas para mascotas" } },
     { cat: "commercial", file: "video/amazon.mp4", poster: "video/amazon.jpg",
-      title: { uk: "відео для амазону", en: "video for amazon" } },
+      title: { uk: "відео для амазону", en: "video for amazon", es: "vídeo para amazon" } },
     { cat: "commercial", file: "video/eltres.mp4", poster: "video/eltres.jpg",
-      title: { uk: "відео для кондитерської", en: "video for a pastry shop" } },
+      title: { uk: "відео для кондитерської", en: "video for a pastry shop", es: "vídeo para una pastelería" } },
 
     /* танцювальні */
     { cat: "dance", file: "video/vita-1.mp4", poster: "video/vita-1.jpg",
-      title: { uk: "танцювальне відео", en: "dance video" } },
+      title: { uk: "танцювальне відео", en: "dance video", es: "vídeo de baile" } },
     { cat: "dance", file: "video/vita-2.mp4", poster: "video/vita-2.jpg",
-      title: { uk: "танці на заході сонця", en: "dancing at sunset" } },
+      title: { uk: "танці на заході сонця", en: "dancing at sunset", es: "baile al atardecer" } },
     { cat: "dance", file: "video/vita.mp4", poster: "video/vita.jpg",
-      title: { uk: "тренд", en: "trend" } },
+      title: { uk: "тренд", en: "trend", es: "tendencia" } },
 
     /* предметка */
     { cat: "product", file: "video/predmetka.mp4", poster: "video/predmetka.jpg",
-      title: { uk: "предметна зйомка олійок", en: "product shoot: oils" } },
+      title: { uk: "предметна зйомка олійок", en: "product shoot: oils", es: "producto: aceites" } },
 
     /* зйомка івентів */
     { cat: "event", file: "video/1337.mp4", poster: "video/1337.jpg",
-      title: { uk: "зйомка івенту", en: "event coverage" } },
+      title: { uk: "зйомка івенту", en: "event coverage", es: "cobertura de evento" } },
     { cat: "event", file: "video/vita-event.mp4", poster: "video/vita-event.jpg",
-      title: { uk: "зйомка івенту 02", en: "event coverage 02" } },
+      title: { uk: "зйомка івенту 02", en: "event coverage 02", es: "cobertura de evento 02" } },
 
     /* індивідуальні */
     { cat: "personal", file: "video/ira.mp4", poster: "video/ira.jpg",
-      title: { uk: "іра", en: "ira" } },
+      title: { uk: "іра", en: "ira", es: "ira" } },
     { cat: "personal", file: "video/timeline-1.mp4", poster: "video/timeline-1.jpg",
-      title: { uk: "анічка", en: "anichka" } }
+      title: { uk: "анічка", en: "anichka", es: "anichka" } }
   ]
 };
 
@@ -248,6 +253,117 @@ const I18N_EN = {
   "foot.top": "back to top ↑"
 };
 
+/* =====================================================================
+   ІСПАНСЬКА ВЕРСІЯ ТЕКСТІВ
+   Ті самі ключі, що й в англійській. Якщо якогось ключа тут немає,
+   сайт покаже англійський текст.
+   ===================================================================== */
+
+const I18N_ES = {
+  "nav.works": "vídeo",
+  "nav.photos": "foto",
+  "nav.services": "servicios",
+  "nav.about": "sobre mí",
+  "nav.contact": "contacto",
+  "hero.role": "videógrafa / fotógrafa",
+  "hero.lead": "grabo vídeo y hago fotos para expertos y marcas en alicante y en toda la costa blanca.",
+  "hero.f1k": "formato",
+  "hero.f1v": "vídeo + foto",
+  "hero.f2k": "ubicación",
+  "hero.cta": "reservar sesión",
+  "ph.hero": "tu foto o un fotograma del vídeo",
+  "ph.portrait": "tu retrato",
+  "tape": "vídeos de expertos ✦ comerciales ✦ baile ✦ producto ✦ eventos ✦ personales ✦",
+  "works.title": "vídeo",
+  "photos.title": "foto",
+  "reviews.title": "reseñas",
+  "reviews.note": "mensajes de clientes después de las sesiones — capturas originales con la traducción debajo",
+  "about.hello": "hola",
+  "about.p1": "me llamo <b data-site=\"name\">Alina</b>. soy videógrafa y fotógrafa.",
+  "about.p2": "trabajo en alicante y en toda la costa blanca: vídeos de expertos, publicidad para marcas, vídeos de baile, fotografía de producto y eventos. llevo el proyecto desde la idea hasta el resultado final: grabación, edición y color.",
+  "about.note": "normalmente estoy detrás de la cámara",
+  "about.do": "qué hago",
+  "about.do1": "grabación de vídeo",
+  "about.do2": "edición",
+  "about.do3": "corrección de color",
+  "about.do4": "fotografía",
+  "about.tools": "herramientas",
+  "svc.title": "servicios",
+  "tag.video": "vídeo",
+  "tag.photo": "foto",
+  "tag.both": "vídeo + foto",
+  "svc.1t": "vídeos de expertos",
+  "svc.2t": "comerciales y publicidad",
+  "svc.3t": "vídeos de baile",
+  "svc.4t": "fotografía de producto",
+  "svc.5t": "cobertura de eventos",
+  "svc.6t": "creatividades publicitarias",
+  "svc.7t": "fotografía",
+  "svc.1l": "ven con una idea o simplemente con un tema — del resto me encargo yo. te ayudo a dar forma al guion, te enseño a sentirte a gusto delante de la cámara y te grabo de manera que den ganas de escucharte. ¿nunca te han grabado? no pasa nada: el ambiente es tranquilo y repetimos las tomas que hagan falta.",
+  "svc.1r": "un vídeo en el que te ves y suenas como un experto en quien se confía.",
+  "svc.1a": "vídeos hablando a cámara, entrevistas y reels para tu marca personal",
+  "svc.1b": "trabajamos juntos la estructura del guion y tu forma de comunicar",
+  "svc.1c": "edición con subtítulos, lista para publicar",
+  "svc.2l": "cuéntame sobre el producto y las personas que lo necesitan — yo pienso cómo mostrarlo para que den ganas de comprarlo. idea, guion, localización, grabación y edición están en las mismas manos: no tienes que buscar ni coordinar a varias personas.",
+  "svc.2r": "un vídeo que puedes poner directamente en anuncios, en tu web o en redes sociales.",
+  "svc.2a": "vídeos para marcas, locales y servicios",
+  "svc.2b": "idea, guion y grabación en localización o en estudio",
+  "svc.2c": "edición, color y versiones para cada plataforma",
+  "svc.3l": "tú bailas — yo me ocupo de todo lo demás: localización, luz, ángulos y un movimiento de cámara que potencia la coreografía. grabamos varias tomas para que en el montaje queden solo los mejores momentos.",
+  "svc.3r": "un vídeo que transmite la energía del baile en lugar de solo registrarlo.",
+  "svc.3a": "coreografías, actuaciones y escuelas de baile",
+  "svc.3b": "movimiento de cámara que potencia el baile",
+  "svc.3c": "edición al ritmo de la música",
+  "svc.4l": "me entregas el producto y me hablas de la marca — yo elijo el estilo, la luz, el fondo y la composición. no tienes que preparar ni inventar nada.",
+  "svc.4r": "fotos y vídeos que dan ganas de tener el producto en las manos.",
+  "svc.4a": "productos, comida, cosmética, accesorios",
+  "svc.4b": "luz y composición acordes con la marca",
+  "svc.4c": "fotos y vídeos cortos para web y redes sociales",
+  "svc.5l": "tú te ocupas de los invitados y del programa, yo me aseguro de que nada importante quede fuera de cámara. acordamos los momentos clave con antelación y durante el evento trabajo con discreción, sin molestar a nadie.",
+  "svc.5r": "el ambiente del evento, para volver a verlo y enseñarlo a los demás.",
+  "svc.5a": "conciertos, conferencias, fiestas, inauguraciones, eventos privados",
+  "svc.5b": "reportaje y un aftermovie dinámico",
+  "svc.5c": "vídeos cortos para redes sociales",
+  "svc.6l": "cuéntame qué anuncias y a quién — te propongo ideas que frenan el scroll, las grabo y las edito. no hace falta un briefing complicado: basta con un producto y un objetivo.",
+  "svc.6r": "varias versiones del vídeo, para ver cuál funciona mejor.",
+  "svc.6a": "una idea y un guion pensados para tu público",
+  "svc.6b": "grabación y edición para reels, tiktok y stories",
+  "svc.6c": "varias versiones para probar en anuncios",
+  "svc.7l": "¿no sabes posar? es normal, casi nadie sabe. te guío con la pose, la mirada y qué hacer con las manos, y te ayudo con la localización y el look. tu tarea es venir y ser tú.",
+  "svc.7r": "fotos en las que de verdad te gustas.",
+  "svc.7a": "retratos, love story, marca personal",
+  "svc.7b": "bodas y eventos",
+  "svc.7c": "retoque de las fotos seleccionadas",
+  "svc.res": "el resultado:",
+  "proc.3p": "trabajo según el plan, pero dejo espacio para los momentos espontáneos. cuido la luz, el sonido y los detalles.",
+  "proc.4p": "edición, color, sonido y retoque.",
+  "faq.1q": "¿cuánto cuesta una sesión?",
+  "faq.1a": "el precio depende del formato, de la duración de la sesión y del volumen de edición. cuéntame qué tienes en mente y te doy la cifra exacta antes de la sesión, sin extras sorpresa.",
+  "faq.2q": "nunca he estado delante de una cámara. ¿es un problema?",
+  "faq.2a": "no. mucha gente viene sin experiencia. te indico dónde ponerte, hacia dónde mirar y qué hacer con las manos, y las tomas que no salgan simplemente las repetimos.",
+  "faq.3q": "¿necesito una idea o un guion ya hechos?",
+  "faq.3a": "basta con saber para qué necesitas el vídeo o las fotos. te ayudo con la idea, la estructura y el guion antes de la sesión.",
+  "faq.4q": "¿dónde se hace la sesión?",
+  "faq.4a": "en alicante y en toda la costa blanca: al aire libre, en tu local, en casa o en un estudio. te ayudo a elegir el lugar.",
+  "faq.5q": "¿cuándo recibiré el material terminado?",
+  "faq.5a": "el plazo depende del volumen de trabajo. te digo la fecha exacta antes de la sesión.",
+  "faq.6q": "¿en qué formato será el vídeo?",
+  "faq.6a": "en el formato que necesite tu plataforma: vertical para reels, tiktok y stories, horizontal para youtube o una web.",
+  "faq.7q": "¿cómo reservo una fecha?",
+  "faq.7a": "escríbeme por instagram, telegram o correo: cuéntame la idea, la fecha que te gustaría y la ciudad. te respondo y te propongo un formato.",
+  "faq.title": "preguntas frecuentes",
+  "proc.title": "cómo funciona",
+  "proc.1t": "primer contacto",
+  "proc.1p": "me cuentas la idea, la fecha y el presupuesto. te propongo un formato.",
+  "proc.2t": "preparación",
+  "proc.2p": "referencias, localizaciones, horarios y plan de rodaje.",
+  "proc.3t": "sesión",
+  "proc.4t": "edición y entrega",
+  "contact.title": "¿grabamos <span class=\"hl sel sel--tight\">algo</span> juntos?",
+  "contact.sub": "cuéntame qué tienes en mente: la fecha, el lugar y la idea. te respondo y te propongo un formato.",
+  "foot.top": "volver arriba ↑"
+};
+
 /* короткі підписи, які сайт підставляє сам */
 const UI = {
   uk: {
@@ -271,5 +387,16 @@ const UI = {
     photoMore: "show more", photoOpen: "open photo",
     handle: "add your handle", mail: "add your email",
     title: "videographer & photographer in Alicante"
+  },
+  es: {
+    all: "todos", typeAll: "todo", video: "vídeo", photo: "foto",
+    phVideo: "tu vídeo", phPhoto: "tu foto",
+    phLocked: "el vídeo es privado en vimeo", phMissing: "no se encuentra el archivo de vídeo",
+    emptyTitle: "aquí irá tu trabajo",
+    emptyText: "añade un enlace de vimeo o la ruta de una foto en js/content.js",
+    close: "cerrar ✕", stop: "detener el vídeo",
+    photoMore: "ver más", photoOpen: "abrir foto",
+    handle: "añade tu usuario", mail: "añade tu correo",
+    title: "videógrafa y fotógrafa en Alicante"
   }
 };

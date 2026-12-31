@@ -572,3 +572,10 @@ ul, ol { padding: 0; list-style: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .tl__playhead { left: 38%; }
 }
+
+/* три мови в перемикачі: на телефоні кнопки щільніші */
+@media (max-width: 620px) {
+  .lang--top { padding: 3px; gap: 0; }
+  .lang--top button { gap: 5px; font-size: 12px; padding: 6px 9px 6px 7px; }
+  .lang--top .flag { width: 18px; height: 12px; }
+}

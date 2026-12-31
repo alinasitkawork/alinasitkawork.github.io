@@ -4,13 +4,15 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const LS_KEY = "portfolio-lang";
+  const LS_KEY = "portfolio-lang-2";
+  const LANGS = ["en", "uk", "es"];
+  const DICT = { en: I18N_EN, es: I18N_ES };
 
-  let lang = "uk";
+  let lang = "en";
   const state = { cat: "all", type: "all" };
 
-  const pick = (v) => (v && typeof v === "object" ? (v[lang] ?? v.uk ?? "") : (v ?? ""));
-  const ui = (k) => (UI[lang] && UI[lang][k]) ?? UI.uk[k] ?? "";
+  const pick = (v) => (v && typeof v === "object" ? (v[lang] ?? v.en ?? v.uk ?? "") : (v ?? ""));
+  const ui = (k) => (UI[lang] && UI[lang][k]) ?? UI.en[k] ?? "";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pad = (n, l = 2) => String(n).padStart(l, "0");
 
@@ -36,11 +38,11 @@
   $$("[data-i18n]").forEach((el) => ukText.set(el, el.innerHTML));
 
   function applyLang(next) {
-    lang = next === "en" ? "en" : "uk";
+    lang = LANGS.includes(next) ? next : "en";
     document.documentElement.lang = lang;
     ukText.forEach((html, el) => {
       const k = el.dataset.i18n;
-      el.innerHTML = lang === "en" && I18N_EN[k] != null ? I18N_EN[k] : html;
+      el.innerHTML = lang === "uk" ? html : ((DICT[lang] || {})[k] ?? I18N_EN[k] ?? html);
     });
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     fillSite();
@@ -59,7 +61,7 @@
     const name = pick(SITE.name), city = pick(SITE.city);
     $$('[data-site="name"]').forEach((el) => { el.textContent = name; });
     $$('[data-site="city"]').forEach((el) => { el.textContent = city; });
-    document.title = /ваше|your/i.test(name) ? ui("title") : `${name} · ${ui("title")}`;
+    document.title = /ваше|your|^tu /i.test(name) ? ui("title") : `${name} · ${ui("title")}`;
 
     const c = SITE.contacts || {};
     setLink("#lTelegram", social(c.telegram, "t.me"), ui("handle"));
@@ -772,7 +774,8 @@
     $("#reviews").hidden = !revs.length;
     $("#revCount").textContent = revs.length || "";
     $("#revGrid").innerHTML = revs.map((r) => {
-      const tr = lang === "en" && r.en ? `<figcaption class="rev__tr">${esc(r.en)}</figcaption>` : "";
+      const trText = lang === "uk" ? "" : (r[lang] || r.en || "");
+      const tr = trText ? `<figcaption class="rev__tr">${esc(trText)}</figcaption>` : "";
       return `<figure class="rev"><img src="${esc(r.img)}" width="${r.w}" height="${r.h}" alt="${esc(r.text || "")}" loading="lazy" decoding="async">${tr}</figure>`;
     }).join("");
   }
@@ -797,7 +800,7 @@
 
     let saved = null;
     try { saved = localStorage.getItem(LS_KEY); } catch (e) { /* приватний режим */ }
-    applyLang(saved || "uk");
+    applyLang(saved || "en");
 
     drawWave();
     tearPaper();
