@@ -592,15 +592,10 @@ ul, ol { padding: 0; list-style: none; }
   background: #101112; pointer-events: none;
 }
 
-/* тека, що розгортається на весь екран */
-.fx {
-  --c: var(--accent);
-  position: fixed; z-index: 200; display: grid; place-items: center; overflow: hidden;
-  background: var(--c); color: var(--on-accent); pointer-events: none;
-}
-.fx.folder--light { --c: #efe9df; color: #101112; }
-.fx.folder--grey { --c: #7b7f85; color: #fff; }
-.fx span { font: 700 clamp(34px, 9vw, 120px)/1 var(--f-display); letter-spacing: -.055em; text-transform: lowercase; white-space: nowrap; }
+/* перехід із теки: діафрагма на весь екран */
+.iris { position: fixed; inset: 0; z-index: 200; width: 100vw; height: 100vh; pointer-events: none; }
+.iris__blade { fill: url(#irisG); }
+.iris__edge { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: 1.5; stroke-linecap: round; }
 
 /* телефон: теки на всю ширину колонок, без порожнечі між ними */
 @media (max-width: 620px) {

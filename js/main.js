@@ -201,35 +201,82 @@
     return requests.get(src);
   }
 
-  /* ---------- тека розгортається на весь екран і відкриває свій розділ ---------- */
+  /* ---------- перехід із теки: діафрагма закривається на весь екран, сторінка
+     перемотується до розділу, діафрагма відкривається ---------- */
   let folderBusy = false;
   function openFolder(link, e, target, apply) {
-    const ico = $(".folder__ico", link);
-    if (reduce || !ico || !ico.animate) return apply();   // без анімації: звичайний перехід за посиланням
+    if (reduce) return apply();                 // без анімації: звичайний перехід за посиланням
     e.preventDefault();
     if (folderBusy) return;
     folderBusy = true;
-    const r = ico.getBoundingClientRect();
-    const fx = document.createElement("div");
-    fx.className = "fx " + link.className.replace("folder", "").trim();
-    fx.innerHTML = `<span>${esc(link.textContent.trim())}</span>`;
-    document.body.appendChild(fx);
-    const from = { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: "14px" };
-    const to = { left: "0px", top: "0px", width: "100vw", height: "100vh", borderRadius: "0px" };
-    const grow = fx.animate([from, to], { duration: 520, easing: "cubic-bezier(.7, 0, .2, 1)", fill: "forwards" });
-    $("span", fx).animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }],
-      { duration: 380, delay: 180, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "both" });
-    grow.onfinish = () => {
-      apply();
-      const sec = $(target);
-      const root = document.documentElement;
-      const prev = root.style.scrollBehavior;
-      root.style.scrollBehavior = "auto";
-      window.scrollTo(0, sec.getBoundingClientRect().top + window.scrollY - $(".top").offsetHeight);
-      root.style.scrollBehavior = prev;
-      const out = fx.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 260, easing: "ease", fill: "forwards" });
-      out.onfinish = () => { fx.remove(); folderBusy = false; };
-    };
+
+    const W = innerWidth, H = innerHeight, N = 9;
+    const R = Math.hypot(W, H) / 2 + 24;        // зовнішнє коло ховається за краями екрана
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "iris");
+    svg.setAttribute("viewBox", `${-W / 2} ${-H / 2} ${W} ${H}`);
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = `<defs><linearGradient id="irisG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2a2c30"/><stop offset=".55" stop-color="#141517"/><stop offset="1" stop-color="#0b0c0d"/>
+      </linearGradient></defs><g></g>`;
+    const group = svg.lastElementChild;
+    const blades = [];
+    for (let k = 0; k < N; k++) {
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("transform", `rotate(${(360 / N) * k})`);
+      g.innerHTML = '<path class="iris__blade"/><path class="iris__edge"/>';
+      group.appendChild(g);
+      blades.push(g);
+    }
+    document.body.appendChild(svg);
+
+    const at = (r, ang) => [r * Math.cos(ang), r * Math.sin(ang)];
+    const n2 = (v) => v.toFixed(1);
+    function draw(r0, twist) {
+      const a0 = -Math.PI / 2, step = (2 * Math.PI) / N;
+      const v0 = at(r0, a0), v1 = at(r0, a0 + step), vm = at(r0, a0 - step);
+      const reach = (p0, p1) => {               // продовжити ребро p0→p1 до зовнішнього кола
+        let dx = p1[0] - p0[0], dy = p1[1] - p0[1]; const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+        const bb = p1[0] * dx + p1[1] * dy;
+        const t = -bb + Math.sqrt(Math.max(0, bb * bb - (p1[0] * p1[0] + p1[1] * p1[1] - R * R)));
+        return [p1[0] + dx * t, p1[1] + dy * t];
+      };
+      const e0 = reach(v0, v1), em = reach(vm, v0);
+      const edge = `M${n2(v0[0])} ${n2(v0[1])}L${n2(e0[0])} ${n2(e0[1])}`;
+      const blade = `${edge}A${n2(R)} ${n2(R)} 0 0 0 ${n2(em[0])} ${n2(em[1])}Z`;
+      blades.forEach((g) => { g.children[0].setAttribute("d", blade); g.children[1].setAttribute("d", edge); });
+      group.setAttribute("transform", `rotate(${n2(twist)})`);
+    }
+
+    const CLOSE = 620, HOLD = 140, OPEN = 680, TWIST = 55;
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const paint = (k) => draw(Math.max(0.6, (R - 0.5) * k), (1 - k) * TWIST);   // k: 1 = відкрита, 0 = закрита
+    let t0 = performance.now(), phase = "close";
+    paint(1);
+    function frame(now) {
+      const dt = now - t0;
+      if (phase === "close") {
+        const k = Math.min(1, dt / CLOSE);
+        paint(1 - ease(k));
+        if (k === 1) {
+          phase = "hold"; t0 = now;
+          apply();
+          const root = document.documentElement, prev = root.style.scrollBehavior;
+          root.style.scrollBehavior = "auto";
+          window.scrollTo(0, $(target).getBoundingClientRect().top + window.scrollY - $(".top").offsetHeight);
+          root.style.scrollBehavior = prev;
+        }
+      } else if (phase === "hold") {
+        if (dt >= HOLD) { phase = "open"; t0 = now; }
+      } else {
+        const k = Math.min(1, dt / OPEN);
+        paint(ease(k));
+        if (k === 1) { svg.remove(); folderBusy = false; return; }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
 
   /* ---------- сітка робіт ---------- */
@@ -595,8 +642,11 @@
     for (let k = box._count; k < photoShown; k++) {
       const p = photos[k];
       const c = box._heights.indexOf(Math.min(...box._heights));
-      box._heights[c] += p.h / p.w;
-      cols[c].insertAdjacentHTML("beforeend", `<button type="button" class="pic" data-p="${k}" style="aspect-ratio:${p.w}/${p.h}" aria-label="${esc(ui("photoOpen"))} ${k + 1}">
+      /* усі вертикальні плитки 2:3, усі горизонтальні 3:2 — кадр з іншими пропорціями
+         трохи підрізається по краях, а повністю відкривається при натисканні */
+      const tall = p.h >= p.w;
+      box._heights[c] += tall ? 1.5 : 2 / 3;
+      cols[c].insertAdjacentHTML("beforeend", `<button type="button" class="pic" data-p="${k}" style="aspect-ratio:${tall ? "2/3" : "3/2"}" aria-label="${esc(ui("photoOpen"))} ${k + 1}">
         <img src="photos/t/${esc(p.f)}.jpg" alt="" loading="lazy" decoding="async">
       </button>`);
     }
